@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JJWed · Coordinadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0F0D0A; --cream: #F8F4EE; --gold: #B8962E; --gold-l: #EAD898;
+  --sage: #4A7C59; --sage-l: #D6EAD8; --rose: #B05252; --rose-l: #F2DADA;
+  --amber: #A0681A; --amber-l: #F5E8D0; --blue: #2C5F8A; --blue-l: #D0E4F5;
+  --slate: #4A5568; --border: #E2D8CC; --shadow: 0 4px 24px rgba(15,13,10,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+header{background:var(--ink);padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold-l);letter-spacing:.06em;font-weight:600;}
+.logo span{opacity:.5;font-weight:400;}
+.header-right{display:flex;align-items:center;gap:12px;}
+.token-badge{font-size:11px;color:rgba(255,255,255,.35);background:rgba(255,255,255,.06);padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid rgba(255,255,255,.1);transition:all .2s;}
+.token-badge:hover{border-color:var(--gold);color:var(--gold-l);}
+.token-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;margin-right:5px;}
+.token-dot.red{background:#f87171;}
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 62px);}
+
+/* SIDEBAR */
+.sidebar{width:230px;min-width:230px;background:white;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;}
+.sb-top{padding:20px 16px 12px;}
+.sb-title{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(15,13,10,.35);margin-bottom:12px;}
+.month-btn{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 12px;border:none;background:none;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);border-radius:8px;transition:all .15s;margin-bottom:2px;}
+.month-btn:hover{background:var(--cream);}
+.month-btn.active{background:var(--amber-l);color:var(--amber);font-weight:600;}
+.mbadge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:12px;background:var(--rose-l);color:var(--rose);}
+.mbadge.ok{background:var(--sage-l);color:var(--sage);}
+.mbadge.zero{background:var(--border);color:rgba(15,13,10,.35);}
+.sb-divider{border:none;border-top:1px solid var(--border);margin:12px 16px;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+
+/* TABS */
+.tabs{display:flex;background:white;border-bottom:1px solid var(--border);padding:0 28px;}
+.tab{padding:13px 16px;border:none;background:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:rgba(15,13,10,.45);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:all .15s;}
+.tab:hover{color:var(--ink);}
+.tab.active{color:var(--ink);border-bottom-color:var(--gold);font-weight:600;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:20px 28px 0;}
+.stat{background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+.stat-l{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,13,10,.35);margin-bottom:6px;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;line-height:1;}
+.stat.s0 .stat-n{color:var(--ink);}
+.stat.s1 .stat-n{color:var(--amber);}
+.stat.s2 .stat-n{color:var(--blue);}
+.stat.s3 .stat-n{color:var(--sage);}
+.stat.s4 .stat-n{color:var(--rose);}
+
+/* FILTER BAR */
+.filters{display:flex;gap:8px;align-items:center;padding:16px 28px 10px;flex-wrap:wrap;}
+.fl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(15,13,10,.3);margin-right:4px;}
+.fsel{border:1px solid var(--border);background:white;border-radius:7px;padding:6px 26px 6px 10px;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--ink);cursor:pointer;outline:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%230F0D0A' stroke-opacity='.35' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;transition:border .15s;}
+.fsel:focus{border-color:var(--gold);}
+.btn-reset{border:1px solid var(--border);background:none;border-radius:7px;padding:6px 12px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;color:rgba(15,13,10,.4);transition:all .15s;}
+.btn-reset:hover{color:var(--ink);border-color:var(--ink);}
+.loading-bar{height:2px;background:linear-gradient(90deg,var(--gold),var(--amber));animation:load 1.2s ease-in-out infinite;display:none;}
+@keyframes load{0%{transform:scaleX(0);transform-origin:left;}50%{transform:scaleX(1);transform-origin:left;}51%{transform:scaleX(1);transform-origin:right;}100%{transform:scaleX(0);transform-origin:right;}}
+
+/* BODAS VIEW */
+#view-bodas{flex:1;padding:0 28px 28px;overflow-x:auto;}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin-top:0;}
+thead th{background:var(--ink);color:var(--gold-l);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:11px 14px;text-align:left;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#FDFBF8;}
+td{padding:11px 14px;vertical-align:middle;font-size:13px;}
+.td-day{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--gold);width:44px;white-space:nowrap;}
+.td-hotel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:rgba(15,13,10,.4);width:70px;}
+.td-novios{font-weight:500;max-width:180px;line-height:1.35;}
+.td-pkg{font-size:11px;color:rgba(15,13,10,.5);max-width:160px;line-height:1.3;}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:5px;margin:2px;white-space:nowrap;}
+.cf{background:var(--blue-l);color:var(--blue);}
+.cv{background:#EDE9F7;color:#6B4FB5;}
+.cd{background:#E6F4F1;color:#2A7A6F;}
+.ce{background:var(--amber-l);color:var(--amber);font-style:italic;font-weight:400;}
+.sbadge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.sp{background:var(--blue-l);color:var(--blue);}
+.sc{background:var(--sage-l);color:var(--sage);}
+.sr{background:var(--rose-l);color:var(--rose);}
+.ss{background:var(--border);color:rgba(15,13,10,.4);}
+.sprop{background:var(--amber-l);color:var(--amber);}
+.sdot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.act{display:flex;gap:5px;align-items:center;}
+.btn-wa{display:inline-flex;align-items:center;gap:4px;background:#25D366;color:white;border:none;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s;white-space:nowrap;}
+.btn-wa:hover{background:#1eb855;}
+.btn-wa.dis{background:var(--border);color:rgba(15,13,10,.3);cursor:default;}
+.btn-chg{border:1px solid var(--border);background:none;border-radius:6px;padding:5px 8px;font-size:11px;cursor:pointer;transition:all .15s;}
+.btn-chg:hover{border-color:var(--gold);background:var(--amber-l);}
+
+/* TEAM VIEW */
+#view-equipo{display:none;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:20px 28px 28px;}
+.tcard{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s;}
+.tcard:hover{box-shadow:0 8px 32px rgba(15,13,10,.12);}
+.tc-head{padding:16px 18px 12px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--border);}
+.tc-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;margin-bottom:4px;}
+.tc-count{font-size:11px;color:rgba(15,13,10,.4);text-align:right;margin-top:2px;}
+.tc-phone{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--border);background:var(--cream);}
+.tc-phone label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(15,13,10,.4);white-space:nowrap;}
+.phone-inp{border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:12px;font-family:'DM Sans',sans-serif;flex:1;outline:none;transition:border .15s;background:white;}
+.phone-inp:focus{border-color:var(--gold);}
+.tc-weddings{padding:10px 18px 14px;max-height:240px;overflow-y:auto;}
+.tw-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.tw-item:last-child{border-bottom:none;}
+.tw-day{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold);font-weight:700;min-width:26px;}
+.tw-info{flex:1;}
+.tw-novios{font-weight:500;font-size:12px;line-height:1.3;}
+.tw-detail{font-size:11px;color:rgba(15,13,10,.45);margin-top:2px;}
+.tc-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;}
+.btn-wa-full{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#25D366;color:white;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;transition:background .15s;}
+.btn-wa-full:hover{background:#1eb855;}
+.btn-copy{display:flex;align-items:center;gap:4px;border:1px solid var(--border);background:none;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--slate);transition:all .15s;white-space:nowrap;}
+.btn-copy:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l);}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,13,10,.55);z-index:300;align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:white;border-radius:18px;padding:28px;width:520px;max-width:95vw;box-shadow:0 24px 64px rgba(15,13,10,.2);animation:mIn .22s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(8px);}to{opacity:1;transform:none;}}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:rgba(15,13,10,.45);margin-bottom:18px;}
+.modal-msg{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:12.5px;line-height:1.75;white-space:pre-line;margin-bottom:18px;max-height:240px;overflow-y:auto;}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end;}
+.btn-cancel{border:1px solid var(--border);background:none;border-radius:8px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;}
+.btn-cancel:hover{background:var(--cream);}
+.btn-wa-send{background:#25D366;color:white;border:none;border-radius:8px;padding:9px 20px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:none;}
+.btn-wa-send:hover{background:#1eb855;}
+
+/* TOKEN MODAL */
+.token-modal{background:white;border-radius:18px;padding:28px;width:480px;max-width:95vw;box-shadow:0 24px 64px rgba(15,13,10,.2);animation:mIn .22s ease;}
+.token-modal h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:8px;}
+.token-modal p{font-size:13px;color:rgba(15,13,10,.55);margin-bottom:16px;line-height:1.6;}
+.token-inp{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;margin-bottom:12px;transition:border .15s;}
+.token-inp:focus{border-color:var(--gold);}
+.btn-save-token{width:100%;background:var(--ink);color:var(--gold-l);border:none;border-radius:8px;padding:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;}
+.btn-save-token:hover{background:#2d2820;}
+
+/* DROPDOWN */
+.drop{position:fixed;background:white;border:1px solid var(--border);border-radius:10px;padding:5px;box-shadow:0 8px 32px rgba(15,13,10,.15);z-index:250;display:none;min-width:160px;}
+.drop-opt{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;cursor:pointer;font-size:13px;transition:background .1s;}
+.drop-opt:hover{background:var(--cream);}
+
+/* EMPTY / LOADING */
+.empty{text-align:center;padding:56px 20px;color:rgba(15,13,10,.3);}
+.empty svg{display:block;margin:0 auto 14px;opacity:.25;}
+.spin{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.reload-btn{border:1px solid var(--border);background:white;border-radius:8px;padding:7px 16px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--slate);transition:all .15s;margin-left:8px;}
+.reload-btn:hover{border-color:var(--gold);}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">JJWed <span>· Coordinadores</span></div>
+  <div class="header-right">
+    <button class="token-badge" onclick="openTokenModal()">
+      <span class="token-dot" id="token-dot"></span>
+      <span id="token-label">Configura tu token</span>
+    </button>
+    <button class="reload-btn" onclick="loadMonth()">↻ Actualizar</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-top">
+      <div class="sb-title">Mes</div>
+      <div id="month-list"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="tabs">
+      <button class="tab active" id="tab-b" onclick="switchTab('bodas')">📋 Bodas</button>
+      <button class="tab" id="tab-e" onclick="switchTab('equipo')">👥 Por persona</button>
+    </div>
+
+    <div class="stats" id="stats-row">
+      <div class="stat s0"><div class="stat-l">Total</div><div class="stat-n" id="s0">—</div></div>
+      <div class="stat s1"><div class="stat-l">Sin asignar</div><div class="stat-n" id="s1">—</div></div>
+      <div class="stat s2"><div class="stat-l">Pendiente</div><div class="stat-n" id="s2">—</div></div>
+      <div class="stat s3"><div class="stat-l">Confirmado</div><div class="stat-n" id="s3">—</div></div>
+      <div class="stat s4"><div class="stat-l">Rechazado</div><div class="stat-n" id="s4">—</div></div>
+    </div>
+
+    <div class="loading-bar" id="loading-bar"></div>
+
+    <!-- BODAS -->
+    <div id="view-bodas">
+      <div class="filters">
+        <span class="fl">Filtrar:</span>
+        <select class="fsel" id="f-hotel" onchange="applyFilters()"><option value="">Hotel: Todos</option></select>
+        <select class="fsel" id="f-persona" onchange="applyFilters()"><option value="">Persona: Todos</option></select>
+        <select class="fsel" id="f-rol" onchange="applyFilters()">
+          <option value="">Rol: Todos</option>
+          <option value="foto">Fotógrafo</option>
+          <option value="video">Videógrafo</option>
+          <option value="drone">Drone</option>
+        </select>
+        <select class="fsel" id="f-estado" onchange="applyFilters()">
+          <option value="">Estado: Todos</option>
+          <option value="Confirmado">Confirmado</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="Propuesto">Propuesto</option>
+          <option value="Rechazado">Rechazado</option>
+        </select>
+        <button class="btn-reset" onclick="resetFilters()">✕ Limpiar</button>
+      </div>
+      <div style="padding:0 28px 28px;">
+        <table>
+          <thead><tr>
+            <th>Día</th><th>Hotel</th><th>Novios</th><th>Paquete</th>
+            <th>Fotógrafo</th><th>Videógrafo</th><th>Drone</th>
+            <th>Estado</th><th>Acción</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty-b" style="display:none">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <p>Sin resultados</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EQUIPO -->
+    <div id="view-equipo">
+      <div class="team-grid" id="team-grid"></div>
+      <div class="empty" id="empty-e" style="display:none">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <p>No hay equipo asignado</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOKEN MODAL -->
+<div class="modal-bg" id="token-modal-bg" onclick="if(event.target===this)closeTokenModal()">
+  <div class="token-modal">
+    <h3>🔑 Token de Notion</h3>
+    <p>Necesitas un <strong>Internal Integration Token</strong> de Notion para conectar la app con tu base de datos. Ve a <strong>notion.so/my-integrations</strong>, crea una integración y pega el token aquí.</p>
+    <input class="token-inp" id="token-inp" type="password" placeholder="secret_xxxxxxxxxxxxxxxxxxxx">
+    <button class="btn-save-token" onclick="saveToken()">Conectar con Notion</button>
+  </div>
+</div>
+
+<!-- WA MODAL -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3 id="m-title"></h3>
+    <div class="modal-sub" id="m-sub"></div>
+    <div class="modal-msg" id="m-msg"></div>
+    <div class="modal-acts">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <a class="btn-wa-send" id="m-link" href="#" target="_blank" onclick="closeModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.99.582 3.842 1.59 5.4L2 22l4.732-1.563A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a8 8 0 01-4.073-1.115l-.292-.174-3.021.793.808-2.953-.19-.302A8 8 0 1112 20z"/></svg>
+        Enviar por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS DROPDOWN -->
+<div class="drop" id="drop">
+  <div class="drop-opt" onclick="setStatus('Confirmado')"><span class="sbadge sc"><span class="sdot"></span>Confirmado</span></div>
+  <div class="drop-opt" onclick="setStatus('Pendiente')"><span class="sbadge sp"><span class="sdot"></span>Pendiente</span></div>
+  <div class="drop-opt" onclick="setStatus('Propuesto')"><span class="sbadge sprop"><span class="sdot"></span>Propuesto</span></div>
+  <div class="drop-opt" onclick="setStatus('Rechazado')"><span class="sbadge sr"><span class="sdot"></span>Rechazado</span></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  NOTION DATABASE IDs POR MES
+// ═══════════════════════════════════════════
+const MONTH_DBS = {
+  "Enero":      "967269771cb147e7a82fd68e56e86e28",
+  "Febrero":    "46177cb5955643cea261e76d6d913e7c",
+  "Marzo":      "b52d045542db4f97930d971d943847f2",
+  "Abril":      "4fd1092ae3c9417c81c491854d431fa0",
+  "Mayo":       "65bb667663b1456e989e032bb4c40af3",
+  "Junio":      "50c39ee1b375445cb9879736cf2ded55",
+  "Julio":      "4902cf6ce85d4124affab4daf68e4af5",
+  "Agosto":     "2e77ed27203f45a09a09b073704f19f8",
+  "Septiembre": "8063602050f4420097464303e8359b9f",
+  "Octubre":    "415a112e97f44196a03e6a0be90a5671",
+  "Noviembre":  "e0c45b7cf13847ee9304c5c001f04293",
+  "Diciembre":  "9e15fcb61f1f400685c60e6a71ddf105",
+};
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let TOKEN = localStorage.getItem("notion_token") || "";
+let PHONES = JSON.parse(localStorage.getItem("phones") || "{}");
+let curMonth = "Abril";
+let curTab = "bodas";
+let allWeddings = [];
+let curFilter = { hotel:"", persona:"", rol:"", estado:"" };
+let dropTarget = null;
+
+// confirmation page URL — same folder
+const CONFIRM_BASE = window.location.href.replace("coordinador.html","confirmacion.html");
+
+// ═══════════════════════════════════════════
+//  TOKEN
+// ═══════════════════════════════════════════
+function updateTokenUI() {
+  const dot = document.getElementById("token-dot");
+  const lbl = document.getElementById("token-label");
+  if (TOKEN) { dot.classList.remove("red"); lbl.textContent = "Notion conectado"; }
+  else { dot.classList.add("red"); lbl.textContent = "Sin token — clic para configurar"; }
+}
+function openTokenModal() {
+  document.getElementById("token-inp").value = TOKEN;
+  document.getElementById("token-modal-bg").classList.add("open");
+}
+function closeTokenModal() { document.getElementById("token-modal-bg").classList.remove("open"); }
+function saveToken() {
+  TOKEN = document.getElementById("token-inp").value.trim();
+  localStorage.setItem("notion_token", TOKEN);
+  updateTokenUI();
+  closeTokenModal();
+  if (TOKEN) loadMonth();
+}
+
+// ═══════════════════════════════════════════
+//  NOTION API
+// ═══════════════════════════════════════════
+async function notionQuery(dbId) {
+  const res = await fetch(`https://api.notion.com/v1/databases/${dbId}/query`, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${TOKEN}`,
+      "Notion-Version": "2022-06-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ sorts: [{ property: "Fecha", direction: "ascending" }, { property: "Orden", direction: "ascending" }], page_size: 100 }),
+  });
+  if (!res.ok) throw new Error(`Notion error ${res.status}`);
+  const data = await res.json();
+  return data.results;
+}
+
+async function notionPatch(pageId, properties) {
+  const res = await fetch(`https://api.notion.com/v1/pages/${pageId}`, {
+    method: "PATCH",
+    headers: { "Authorization": `Bearer ${TOKEN}`, "Notion-Version": "2022-06-28", "Content-Type": "application/json" },
+    body: JSON.stringify({ properties }),
+  });
+  if (!res.ok) throw new Error(`Patch error ${res.status}`);
+  return res.json();
+}
+
+function parseRow(page) {
+  const p = page.properties;
+  const g = (k, type) => {
+    if (!p[k]) return "";
+    if (type === "title") return p[k].title?.map(t=>t.plain_text).join("") || "";
+    if (type === "text") return p[k].rich_text?.map(t=>t.plain_text).join("") || "";
+    if (type === "number") return p[k].number ?? "";
+    if (type === "select") return p[k].select?.name || "";
+    return "";
+  };
+  return {
+    id: page.id,
+    day: g("Fecha","number"),
+    hotel: g("Hotel","text"),
+    novios: g("Novios","title"),
+    paquete: g("Paquete","text"),
+    hora: g("Hora Ceremonia","text"),
+    foto: g("Fotografo","text"),
+    asist: g("Asistente","text"),
+    drone: g("Drone","text"),
+    video: g("Videografo","text"),
+    estado: g("Estado","select") || "Pendiente",
+    comment: g("Comentarios","text"),
+  };
+}
+
+// ═══════════════════════════════════════════
+//  LOAD MONTH
+// ═══════════════════════════════════════════
+async function loadMonth() {
+  const dbId = MONTH_DBS[curMonth];
+  if (!dbId) { allWeddings = []; renderAll(); return; }
+  if (!TOKEN) { openTokenModal(); return; }
+  setLoading(true);
+  try {
+    const pages = await notionQuery(dbId);
+    allWeddings = pages.map(parseRow).filter(w => w.novios);
+    populateFilters();
+    renderAll();
+    renderSidebar();
+  } catch(e) {
+    alert("Error conectando con Notion. Verifica tu token y los permisos de la integración.\n\n" + e.message);
+  } finally { setLoading(false); }
+}
+
+function setLoading(on) {
+  document.getElementById("loading-bar").style.display = on ? "block" : "none";
+}
+
+// ═══════════════════════════════════════════
+//  SIDEBAR
+// ═══════════════════════════════════════════
+function renderSidebar() {
+  const el = document.getElementById("month-list");
+  el.innerHTML = Object.keys(MONTH_DBS).map(m => {
+    const hasDb = !!MONTH_DBS[m];
+    const bc = !hasDb ? "zero" : "";
+    const badge = hasDb ? `<span class="mbadge ${bc}">DB</span>` : "";
+    return `<button class="month-btn${m===curMonth?" active":""}" onclick="selectMonth('${m}')">${m}${badge}</button>`;
+  }).join("");
+}
+
+function selectMonth(m) {
+  curMonth = m;
+  curFilter = { hotel:"", persona:"", rol:"", estado:"" };
+  ["f-hotel","f-persona","f-rol","f-estado"].forEach(id => document.getElementById(id).value = "");
+  renderSidebar();
+  loadMonth();
+}
+
+// ═══════════════════════════════════════════
+//  STATS
+// ═══════════════════════════════════════════
+function updateStats() {
+  const ws = allWeddings;
+  document.getElementById("s0").textContent = ws.length;
+  document.getElementById("s1").textContent = ws.filter(w => !w.foto && !w.video && !w.drone).length;
+  document.getElementById("s2").textContent = ws.filter(w => w.estado === "Pendiente").length;
+  document.getElementById("s3").textContent = ws.filter(w => w.estado === "Confirmado").length;
+  document.getElementById("s4").textContent = ws.filter(w => w.estado === "Rechazado").length;
+}
+
+// ═══════════════════════════════════════════
+//  FILTERS
+// ═══════════════════════════════════════════
+function populateFilters() {
+  const hotels = [...new Set(allWeddings.map(w=>w.hotel.trim().toUpperCase()).filter(Boolean))].sort();
+  document.getElementById("f-hotel").innerHTML = `<option value="">Hotel: Todos</option>` + hotels.map(h=>`<option value="${h}">${h}</option>`).join("");
+  const people = new Set();
+  allWeddings.forEach(w => [w.foto,w.asist,w.video,w.drone].forEach(p => { if(p&&p.trim()&&p!=="-") people.add(p.trim()); }));
+  document.getElementById("f-persona").innerHTML = `<option value="">Persona: Todos</option>` + [...people].sort().map(p=>`<option value="${p}">${p}</option>`).join("");
+}
+
+function applyFilters() {
+  curFilter.hotel   = document.getElementById("f-hotel").value;
+  curFilter.persona = document.getElementById("f-persona").value;
+  curFilter.rol     = document.getElementById("f-rol").value;
+  curFilter.estado  = document.getElementById("f-estado").value;
+  renderTable();
+}
+
+function resetFilters() {
+  curFilter = { hotel:"", persona:"", rol:"", estado:"" };
+  ["f-hotel","f-persona","f-rol","f-estado"].forEach(id => document.getElementById(id).value = "");
+  renderTable();
+}
+
+function matches(w) {
+  if (curFilter.hotel && w.hotel.trim().toUpperCase() !== curFilter.hotel) return false;
+  if (curFilter.estado && w.estado !== curFilter.estado) return false;
+  if (curFilter.persona) {
+    const p = curFilter.persona;
+    const inF = w.foto===p||w.asist===p, inV = w.video===p, inD = w.drone===p;
+    if (curFilter.rol==="foto" && !inF) return false;
+    if (curFilter.rol==="video" && !inV) return false;
+    if (curFilter.rol==="drone" && !inD) return false;
+    if (!curFilter.rol && !inF && !inV && !inD) return false;
+  }
+  if (curFilter.rol && !curFilter.persona) {
+    if (curFilter.rol==="foto" && !w.foto&&!w.asist) return false;
+    if (curFilter.rol==="video" && !w.video) return false;
+    if (curFilter.rol==="drone" && !w.drone) return false;
+  }
+  return true;
+}
+
+// ═══════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════
+function switchTab(t) {
+  curTab = t;
+  document.getElementById("tab-b").classList.toggle("active", t==="bodas");
+  document.getElementById("tab-e").classList.toggle("active", t==="equipo");
+  document.getElementById("view-bodas").style.display = t==="bodas" ? "" : "none";
+  document.getElementById("view-equipo").style.display = t==="equipo" ? "" : "none";
+  if (t==="equipo") renderTeam(); else renderTable();
+}
+
+// ═══════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════
+function renderAll() { updateStats(); if (curTab==="bodas") renderTable(); else renderTeam(); }
+
+const SBADGE = {
+  Confirmado: `<span class="sbadge sc"><span class="sdot"></span>Confirmado</span>`,
+  Pendiente:  `<span class="sbadge sp"><span class="sdot"></span>Pendiente</span>`,
+  Propuesto:  `<span class="sbadge sprop"><span class="sdot"></span>Propuesto</span>`,
+  Rechazado:  `<span class="sbadge sr"><span class="sdot"></span>Rechazado</span>`,
+};
+const WA_ICO = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.99.582 3.842 1.59 5.4L2 22l4.732-1.563A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a8 8 0 01-4.073-1.115l-.292-.174-3.021.793.808-2.953-.19-.302A8 8 0 1112 20z"/></svg>`;
+
+function chip(n,c){if(!n||n==="-")return"";return`<span class="chip ${c}">${n}</span>`;}
+function eChip(){return`<span class="chip ce">—</span>`;}
+
+function renderTable() {
+  const filtered = allWeddings.filter(matches);
+  const tbody = document.getElementById("tbody");
+  const empty = document.getElementById("empty-b");
+  if (!filtered.length) { tbody.innerHTML=""; empty.style.display=""; return; }
+  empty.style.display = "none";
+  tbody.innerHTML = filtered.map(w => {
+    const hasTeam = w.foto||w.video||w.drone;
+    const waOk = hasTeam && w.estado !== "Confirmado";
+    return `<tr>
+      <td class="td-day">${w.day}</td>
+      <td class="td-hotel">${w.hotel}</td>
+      <td class="td-novios">${w.novios}</td>
+      <td class="td-pkg">${w.paquete}</td>
+      <td>${w.foto?chip(w.foto,"cf")+(w.asist&&w.asist!==w.foto?chip(w.asist,"cf"):""):eChip()}</td>
+      <td>${w.video?chip(w.video,"cv"):eChip()}</td>
+      <td>${w.drone?chip(w.drone,"cd"):eChip()}</td>
+      <td>${SBADGE[w.estado]||""}</td>
+      <td><div class="act">
+        ${waOk?`<button class="btn-wa" onclick="openBodaModal('${w.id}')">${WA_ICO} WA</button>`
+               :`<button class="btn-wa dis" disabled>${w.estado==="Confirmado"?"✓":"Sin asignar"}</button>`}
+        <button class="btn-chg" onclick="openDrop(event,'${w.id}')">▾</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+}
+
+// ═══════════════════════════════════════════
+//  TEAM VIEW
+// ═══════════════════════════════════════════
+function getTeam() {
+  const team = {};
+  allWeddings.forEach(w => {
+    const add = (name, role) => {
+      if (!name||name==="-"||!name.trim()) return;
+      const n = name.trim();
+      if (!team[n]) team[n] = { roles:new Set(), weddings:[] };
+      team[n].roles.add(role);
+      if (!team[n].weddings.find(x=>x.id===w.id)) team[n].weddings.push(w);
+    };
+    add(w.foto,"foto"); add(w.asist,"foto"); add(w.video,"video"); add(w.drone,"drone");
+  });
+  return team;
+}
+
+function renderTeam() {
+  const team = getTeam();
+  const names = Object.keys(team).sort();
+  const grid = document.getElementById("team-grid");
+  const empty = document.getElementById("empty-e");
+  if (!names.length) { grid.innerHTML=""; empty.style.display=""; return; }
+  empty.style.display = "none";
+
+  grid.innerHTML = names.map(name => {
+    const d = team[name];
+    const roleChips = [...d.roles].map(r=>r==="foto"?`<span class="chip cf">Fotógrafo</span>`:r==="video"?`<span class="chip cv">Videógrafo</span>`:r==="drone"?`<span class="chip cd">Drone</span>`:"").join("");
+    const phone = PHONES[name] || "";
+    const sN = name.replace(/'/g,"\\'");
+    const items = d.weddings.map(w => {
+      const r=[];
+      if(w.foto===name||w.asist===name)r.push("📷");
+      if(w.video===name)r.push("🎬");
+      if(w.drone===name)r.push("🚁");
+      return `<div class="tw-item">
+        <div class="tw-day">${w.day}</div>
+        <div class="tw-info">
+          <div class="tw-novios">${r.join("")} ${w.novios}</div>
+          <div class="tw-detail">${w.hotel} · ${w.paquete}${w.hora?" · "+w.hora:""}</div>
+        </div>
+        <div>${SBADGE[w.estado]||""}</div>
+      </div>`;
+    }).join("");
+
+    // Build confirmation link for this person
+    const weddingIds = d.weddings.map(w=>w.id).join(",");
+    const confirmLink = `${CONFIRM_BASE}?nombre=${encodeURIComponent(name)}&ids=${encodeURIComponent(weddingIds)}&token=${encodeURIComponent(TOKEN)}&mes=${encodeURIComponent(curMonth)}`;
+
+    return `<div class="tcard">
+      <div class="tc-head">
+        <div><div class="tc-name">${name}</div><div>${roleChips}</div></div>
+        <div class="tc-count">${d.weddings.length} boda${d.weddings.length!==1?"s":""}</div>
+      </div>
+      <div class="tc-phone">
+        <label>📱 WA</label>
+        <input class="phone-inp" placeholder="+52 998 000 0000" value="${phone}"
+          oninput="PHONES['${sN}']=this.value;localStorage.setItem('phones',JSON.stringify(PHONES))">
+      </div>
+      <div class="tc-weddings">${items}</div>
+      <div class="tc-footer">
+        <button class="btn-wa-full" onclick="openPersonModal('${sN}','${encodeURIComponent(confirmLink)}')">${WA_ICO} Enviar confirmaciones</button>
+        <button class="btn-copy" onclick="copyLink('${encodeURIComponent(confirmLink)}')">🔗 Link</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+// ═══════════════════════════════════════════
+//  WA MODALS
+// ═══════════════════════════════════════════
+function openPersonModal(name, encodedLink) {
+  const team = getTeam();
+  const d = team[name];
+  const link = decodeURIComponent(encodedLink);
+  const phone = (PHONES[name]||"").replace(/\D/g,"");
+  const lines = d.weddings.map(w => {
+    const r=[];
+    if(w.foto===name||w.asist===name)r.push("📷 Fotógrafo");
+    if(w.video===name)r.push("🎬 Videógrafo");
+    if(w.drone===name)r.push("🚁 Drone");
+    return `• Día ${w.day} · ${w.hotel}\n  ${w.novios}\n  ${r.join(" + ")}`;
+  }).join("\n\n");
+
+  const msg = `Hola ${name} 👋\n\nTe escribimos del equipo *JJWed*.\n\nAquí tienes tus bodas tentativas de *${curMonth} 2026*:\n\n${lines}\n\n📋 Por favor *confirma o declina* cada boda en este link:\n${link}\n\n¡Gracias! 🌴📸`;
+
+  document.getElementById("m-title").textContent = `Confirmaciones ${curMonth} · ${name}`;
+  document.getElementById("m-sub").textContent = `${d.weddings.length} boda${d.weddings.length!==1?"s":""} asignada${d.weddings.length!==1?"s":""}`;
+  document.getElementById("m-msg").textContent = msg;
+  const waLink = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  document.getElementById("m-link").href = waLink;
+  document.getElementById("modal").classList.add("open");
+}
+
+function openBodaModal(id) {
+  const w = allWeddings.find(x=>x.id===id);
+  if (!w) return;
+  const names = [...new Set([w.foto,w.asist,w.video,w.drone].filter(n=>n&&n!=="-"))];
+  const msg = names.length
+    ? `Hola ${names[0]} 👋\n\nTe confirmamos boda el día ${w.day} de ${curMonth}:\n• ${w.novios}\n• ${w.hotel}\n• ${w.paquete}\n\n¿Confirmas disponibilidad?`
+    : "Sin equipo asignado";
+  const phone = names.length ? (PHONES[names[0]]||"").replace(/\D/g,"") : "";
+  document.getElementById("m-title").textContent = `Boda · ${w.novios}`;
+  document.getElementById("m-sub").textContent = `Día ${w.day} · ${w.hotel}`;
+  document.getElementById("m-msg").textContent = msg;
+  const waLink = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  document.getElementById("m-link").href = waLink;
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeModal() { document.getElementById("modal").classList.remove("open"); }
+
+function copyLink(encodedLink) {
+  navigator.clipboard.writeText(decodeURIComponent(encodedLink)).then(() => alert("✅ Link de confirmación copiado al portapapeles"));
+}
+
+// ═══════════════════════════════════════════
+//  STATUS DROPDOWN
+// ═══════════════════════════════════════════
+function openDrop(e, id) {
+  e.stopPropagation();
+  dropTarget = id;
+  const r = e.target.getBoundingClientRect();
+  const d = document.getElementById("drop");
+  d.style.display = "block";
+  d.style.top = (r.bottom+4)+"px";
+  d.style.left = Math.max(4, r.right-170)+"px";
+}
+
+async function setStatus(status) {
+  document.getElementById("drop").style.display = "none";
+  if (!dropTarget) return;
+  const id = dropTarget; dropTarget = null;
+  try {
+    await notionPatch(id, { "Estado": { select: { name: status } } });
+    const w = allWeddings.find(x=>x.id===id);
+    if (w) w.estado = status;
+    renderAll();
+  } catch(e) { alert("Error actualizando Notion: " + e.message); }
+}
+
+document.addEventListener("click", () => { document.getElementById("drop").style.display="none"; dropTarget=null; });
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+updateTokenUI();
+renderSidebar();
+if (TOKEN) loadMonth();
+else openTokenModal();
+</script>
+</body>
+</html>

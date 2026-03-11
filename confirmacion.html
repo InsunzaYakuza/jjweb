@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirma tus bodas · JJWed</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F0D0A;--cream:#F8F4EE;--gold:#B8962E;--gold-l:#EAD898;
+  --sage:#4A7C59;--sage-l:#D6EAD8;--rose:#B05252;--rose-l:#F2DADA;
+  --amber:#A0681A;--amber-l:#F5E8D0;--border:#E2D8CC;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* HEADER */
+.hero{background:var(--ink);padding:48px 24px 40px;text-align:center;}
+.hero-logo{font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-l);opacity:.7;margin-bottom:20px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:36px;color:white;font-weight:600;margin-bottom:8px;line-height:1.2;}
+.hero h1 span{color:var(--gold-l);}
+.hero p{font-size:14px;color:rgba(255,255,255,.5);font-weight:300;}
+.hero-month{display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--gold-l);margin-top:12px;}
+
+/* CONTAINER */
+.container{max-width:620px;margin:0 auto;padding:32px 20px 60px;}
+
+/* INTRO CARD */
+.intro-card{background:white;border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start;}
+.intro-icon{font-size:28px;flex-shrink:0;margin-top:2px;}
+.intro-card h2{font-size:15px;font-weight:600;margin-bottom:4px;}
+.intro-card p{font-size:13px;color:rgba(15,13,10,.55);line-height:1.55;}
+
+/* WEDDING CARDS */
+.wedding-card{background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 16px rgba(15,13,10,.06);transition:box-shadow .2s;}
+.wedding-card.confirmed{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage-l);}
+.wedding-card.declined{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose-l);}
+.wc-head{padding:18px 20px 14px;border-bottom:1px solid var(--border);}
+.wc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.wc-day{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--gold);line-height:1;}
+.wc-dayinfo{display:flex;flex-direction:column;gap:2px;}
+.wc-month{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(15,13,10,.4);}
+.wc-hotel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:rgba(15,13,10,.4);background:var(--cream);border:1px solid var(--border);border-radius:5px;padding:2px 8px;display:inline-block;margin-top:4px;}
+.wc-novios{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.25;flex:1;}
+.wc-details{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.wc-detail{background:var(--cream);border-radius:8px;padding:8px 10px;}
+.wc-detail-l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(15,13,10,.35);margin-bottom:2px;}
+.wc-detail-v{font-size:12px;font-weight:500;}
+.wc-role{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px;margin-top:4px;}
+.role-foto{background:#D0E4F5;color:#2C5F8A;}
+.role-video{background:#EDE9F7;color:#6B4FB5;}
+.role-drone{background:#E6F4F1;color:#2A7A6F;}
+
+/* ACTIONS */
+.wc-actions{padding:14px 20px;display:flex;gap:10px;}
+.btn-confirm{flex:1;background:var(--sage);color:white;border:none;border-radius:10px;padding:13px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-confirm:hover{background:#3d6649;}
+.btn-confirm.active{background:#2e5237;box-shadow:0 0 0 3px var(--sage-l);}
+.btn-decline{flex:1;background:var(--rose-l);color:var(--rose);border:1px solid var(--rose);border-radius:10px;padding:13px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.btn-decline:hover{background:var(--rose);color:white;}
+.btn-decline.active{background:var(--rose);color:white;box-shadow:0 0 0 3px var(--rose-l);}
+.btn-confirm:disabled,.btn-decline:disabled{opacity:.5;cursor:default;}
+
+/* STATUS BANNER */
+.status-banner{padding:10px 20px;font-size:12px;font-weight:600;display:none;align-items:center;gap:6px;border-top:1px solid var(--border);}
+.status-banner.confirmed{display:flex;background:var(--sage-l);color:var(--sage);}
+.status-banner.declined{display:flex;background:var(--rose-l);color:var(--rose);}
+
+/* COMMENT */
+.wc-comment{padding:0 20px 14px;}
+.comment-inp{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:12px;font-family:'DM Sans',sans-serif;outline:none;resize:none;background:var(--cream);transition:border .15s;}
+.comment-inp:focus{border-color:var(--gold);}
+.comment-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(15,13,10,.35);margin-bottom:5px;display:block;}
+
+/* SUMMARY */
+.summary{background:var(--ink);border-radius:14px;padding:22px;margin-top:32px;text-align:center;}
+.summary h3{font-family:'Cormorant Garamond',serif;font-size:22px;color:white;margin-bottom:6px;}
+.summary p{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:16px;}
+.sum-row{display:flex;justify-content:center;gap:16px;margin-bottom:18px;}
+.sum-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 20px;text-align:center;}
+.sum-n{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold-l);font-weight:700;line-height:1;}
+.sum-l{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;}
+.btn-send-wa{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:white;border:none;border-radius:10px;padding:13px 24px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:background .15s;}
+.btn-send-wa:hover{background:#1eb855;}
+
+/* STATES */
+.loading{text-align:center;padding:60px 20px;color:rgba(15,13,10,.35);}
+.spin{display:inline-block;width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:12px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.error{background:var(--rose-l);border:1px solid var(--rose);border-radius:12px;padding:20px;text-align:center;margin-top:20px;}
+.error h3{color:var(--rose);font-size:16px;margin-bottom:6px;}
+.error p{font-size:13px;color:rgba(15,13,10,.55);}
+.saving-overlay{position:fixed;bottom:20px;right:20px;background:var(--ink);color:var(--gold-l);padding:10px 16px;border-radius:8px;font-size:12px;font-weight:600;display:none;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(15,13,10,.2);}
+.saving-overlay.show{display:flex;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">JJWed</div>
+  <h1>Hola, <span id="hero-name">…</span> 👋</h1>
+  <p>Confirma o declina tus bodas asignadas</p>
+  <div class="hero-month" id="hero-month">cargando…</div>
+</div>
+
+<div class="container">
+  <div id="loading" class="loading">
+    <div class="spin"></div>
+    <div>Cargando tus bodas…</div>
+  </div>
+  <div id="content" style="display:none"></div>
+  <div id="error" class="error" style="display:none">
+    <h3>⚠️ Error</h3>
+    <p id="error-msg">No se pudieron cargar las bodas.</p>
+  </div>
+</div>
+
+<div class="saving-overlay" id="saving">
+  <div class="spin" style="width:14px;height:14px;border-width:2px;margin:0;"></div>
+  Guardando en Notion…
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  PARSE URL PARAMS
+// ═══════════════════════════════════════════
+const params = new URLSearchParams(window.location.search);
+const NOMBRE  = params.get("nombre") || "Fotógrafo";
+const IDS     = (params.get("ids") || "").split(",").filter(Boolean);
+const TOKEN   = params.get("token") || "";
+const MES     = params.get("mes") || "";
+
+document.getElementById("hero-name").textContent = NOMBRE;
+document.getElementById("hero-month").textContent = MES ? `${MES} 2026` : "2026";
+document.title = `Confirma tus bodas ${MES} · ${NOMBRE}`;
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+let weddings = [];
+const responses = {}; // id -> { status: "Confirmado"|"Rechazado", comment: "" }
+
+// ═══════════════════════════════════════════
+//  NOTION API
+// ═══════════════════════════════════════════
+async function getPage(id) {
+  const res = await fetch(`https://api.notion.com/v1/pages/${id}`, {
+    headers: { "Authorization": `Bearer ${TOKEN}`, "Notion-Version": "2022-06-28" }
+  });
+  if (!res.ok) throw new Error(`Error ${res.status} cargando boda`);
+  return res.json();
+}
+
+async function patchPage(id, properties) {
+  const res = await fetch(`https://api.notion.com/v1/pages/${id}`, {
+    method: "PATCH",
+    headers: { "Authorization": `Bearer ${TOKEN}`, "Notion-Version": "2022-06-28", "Content-Type": "application/json" },
+    body: JSON.stringify({ properties })
+  });
+  if (!res.ok) throw new Error(`Error ${res.status} actualizando`);
+  return res.json();
+}
+
+function parsePage(page) {
+  const p = page.properties;
+  const g = (k, type) => {
+    if (!p[k]) return "";
+    if (type==="title")  return p[k].title?.map(t=>t.plain_text).join("") || "";
+    if (type==="text")   return p[k].rich_text?.map(t=>t.plain_text).join("") || "";
+    if (type==="number") return p[k].number ?? "";
+    if (type==="select") return p[k].select?.name || "";
+    return "";
+  };
+  return {
+    id: page.id,
+    day:    g("Fecha","number"),
+    hotel:  g("Hotel","text"),
+    novios: g("Novios","title"),
+    paquete:g("Paquete","text"),
+    hora:   g("Hora Ceremonia","text"),
+    foto:   g("Fotografo","text"),
+    asist:  g("Asistente","text"),
+    drone:  g("Drone","text"),
+    video:  g("Videografo","text"),
+    estado: g("Estado","select"),
+    comment:g("Comentarios","text"),
+  };
+}
+
+// ═══════════════════════════════════════════
+//  LOAD WEDDINGS
+// ═══════════════════════════════════════════
+async function loadWeddings() {
+  if (!TOKEN || !IDS.length) {
+    showError("Link inválido. Pide al coordinador que te envíe un link actualizado.");
+    return;
+  }
+  try {
+    const pages = await Promise.all(IDS.map(id => getPage(id)));
+    weddings = pages.map(parsePage).filter(w => w.novios);
+    weddings.sort((a,b) => (a.day||0)-(b.day||0));
+    // Init responses from current estado
+    weddings.forEach(w => {
+      responses[w.id] = {
+        status: (w.estado === "Confirmado" || w.estado === "Rechazado") ? w.estado : null,
+        comment: w.comment || ""
+      };
+    });
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("content").style.display = "";
+    renderWeddings();
+  } catch(e) {
+    showError(e.message);
+  }
+}
+
+function showError(msg) {
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("error").style.display = "";
+  document.getElementById("error-msg").textContent = msg;
+}
+
+// ═══════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════
+function getRoles(w) {
+  const r = [];
+  if (w.foto===NOMBRE||w.asist===NOMBRE) r.push({label:"📷 Fotógrafo",cls:"role-foto"});
+  if (w.video===NOMBRE) r.push({label:"🎬 Videógrafo",cls:"role-video"});
+  if (w.drone===NOMBRE) r.push({label:"🚁 Drone",cls:"role-drone"});
+  return r;
+}
+
+function renderWeddings() {
+  const content = document.getElementById("content");
+  content.innerHTML = weddings.map(w => {
+    const resp = responses[w.id];
+    const confirmed = resp?.status === "Confirmado";
+    const declined  = resp?.status === "Rechazado";
+    const roles = getRoles(w);
+    const cardClass = confirmed ? "confirmed" : declined ? "declined" : "";
+    const bannerConf = confirmed ? "confirmed" : "";
+    const bannerDecl = declined ? "declined" : "";
+
+    return `<div class="wedding-card ${cardClass}" id="card-${w.id}">
+      <div class="wc-head">
+        <div class="wc-top">
+          <div>
+            <div class="wc-day">${w.day}</div>
+            <div class="wc-dayinfo">
+              <div class="wc-month">${MES} 2026</div>
+              <div class="wc-hotel">${w.hotel}</div>
+            </div>
+          </div>
+          <div class="wc-novios">${w.novios}</div>
+        </div>
+        <div class="wc-details">
+          <div class="wc-detail">
+            <div class="wc-detail-l">Paquete</div>
+            <div class="wc-detail-v">${w.paquete||"—"}</div>
+          </div>
+          <div class="wc-detail">
+            <div class="wc-detail-l">Hora</div>
+            <div class="wc-detail-v">${w.hora||"Por confirmar"}</div>
+          </div>
+          ${roles.length ? `<div class="wc-detail" style="grid-column:1/-1">
+            <div class="wc-detail-l">Tu rol</div>
+            <div>${roles.map(r=>`<span class="wc-role ${r.cls}">${r.label}</span>`).join(" ")}</div>
+          </div>` : ""}
+        </div>
+      </div>
+
+      <div class="wc-actions">
+        <button class="btn-confirm${confirmed?" active":""}" id="btn-conf-${w.id}"
+          onclick="respond('${w.id}','Confirmado')" ${confirmed&&declined?"disabled":""}>
+          ✅ Confirmo disponibilidad
+        </button>
+        <button class="btn-decline${declined?" active":""}" id="btn-decl-${w.id}"
+          onclick="respond('${w.id}','Rechazado')">
+          ❌ No puedo
+        </button>
+      </div>
+
+      <div class="wc-comment">
+        <label class="comment-label">Comentario (opcional)</label>
+        <textarea class="comment-inp" id="comment-${w.id}" rows="2"
+          placeholder="Ej: tengo otra boda ese día, ¿puedo ir a las 5pm?"
+          onchange="updateComment('${w.id}',this.value)">${resp?.comment||""}</textarea>
+      </div>
+
+      <div class="status-banner ${bannerConf}" id="banner-conf-${w.id}">✅ Confirmado — ¡gracias!</div>
+      <div class="status-banner ${bannerDecl}" id="banner-decl-${w.id}">❌ Declinado — el coordinador lo gestionará</div>
+    </div>`;
+  }).join("") + renderSummary();
+}
+
+function renderSummary() {
+  const total = weddings.length;
+  const confirmed = Object.values(responses).filter(r=>r.status==="Confirmado").length;
+  const declined  = Object.values(responses).filter(r=>r.status==="Rechazado").length;
+  const pending   = total - confirmed - declined;
+
+  return `<div class="summary">
+    <h3>Resumen</h3>
+    <p>Tu respuesta se guarda automáticamente en Notion</p>
+    <div class="sum-row">
+      <div class="sum-stat"><div class="sum-n">${confirmed}</div><div class="sum-l">✅ Confirmadas</div></div>
+      <div class="sum-stat"><div class="sum-n">${declined}</div><div class="sum-l">❌ Declinadas</div></div>
+      <div class="sum-stat"><div class="sum-n">${pending}</div><div class="sum-l">⏳ Pendientes</div></div>
+    </div>
+    <button class="btn-send-wa" onclick="sendSummaryWA()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.99.582 3.842 1.59 5.4L2 22l4.732-1.563A9.944 9.944 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2zm.001 18a8 8 0 01-4.073-1.115l-.292-.174-3.021.793.808-2.953-.19-.302A8 8 0 1112 20z"/></svg>
+      Enviar resumen al coordinador
+    </button>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+//  RESPOND (save to Notion)
+// ═══════════════════════════════════════════
+async function respond(id, status) {
+  const prev = responses[id]?.status;
+  if (prev === status) return; // toggle off
+  responses[id] = { ...responses[id], status };
+
+  // Update UI immediately
+  const card = document.getElementById(`card-${id}`);
+  card.className = `wedding-card ${status==="Confirmado"?"confirmed":"declined"}`;
+  document.getElementById(`btn-conf-${id}`).className = `btn-confirm${status==="Confirmado"?" active":""}`;
+  document.getElementById(`btn-decl-${id}`).className = `btn-decline${status==="Rechazado"?" active":""}`;
+  document.getElementById(`banner-conf-${id}`).className = `status-banner${status==="Confirmado"?" confirmed":""}`;
+  document.getElementById(`banner-decl-${id}`).className = `status-banner${status==="Rechazado"?" declined":""}`;
+
+  // Update summary
+  document.querySelector(".summary").outerHTML = renderSummary();
+
+  // Save to Notion
+  setSaving(true);
+  try {
+    const props = { "Estado": { select: { name: status } } };
+    const comment = responses[id]?.comment;
+    if (comment) props["Comentarios"] = { rich_text: [{ text: { content: comment } }] };
+    await patchPage(id, props);
+  } catch(e) {
+    alert("⚠️ Error guardando en Notion: " + e.message + "\n\nIntenta de nuevo.");
+  } finally { setSaving(false); }
+}
+
+function updateComment(id, val) {
+  if (!responses[id]) responses[id] = { status: null, comment: "" };
+  responses[id].comment = val;
+}
+
+function setSaving(on) {
+  document.getElementById("saving").className = `saving-overlay${on?" show":""}`;
+}
+
+// ═══════════════════════════════════════════
+//  SEND SUMMARY VIA WA
+// ═══════════════════════════════════════════
+function sendSummaryWA() {
+  const lines = weddings.map(w => {
+    const r = responses[w.id];
+    const icon = r?.status==="Confirmado" ? "✅" : r?.status==="Rechazado" ? "❌" : "⏳";
+    const comment = r?.comment ? `\n  💬 ${r.comment}` : "";
+    return `${icon} Día ${w.day} · ${w.hotel} · ${w.novios}${comment}`;
+  }).join("\n");
+
+  const msg = `Hola 👋 Soy *${NOMBRE}*, aquí mis respuestas para *${MES} 2026*:\n\n${lines}\n\nRespuestas guardadas automáticamente en Notion ✅`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+loadWeddings();
+</script>
+</body>
+</html>
